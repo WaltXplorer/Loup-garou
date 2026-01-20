@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion Loup-Garou en temps réel</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">LG</div>
+        <nav class="sidebar-nav">
+          <button class="icon-button active" aria-label="Tableau de bord">🏠</button>
+          <button class="icon-button" aria-label="Joueurs">🧑‍🤝‍🧑</button>
+          <button class="icon-button" aria-label="Rôles">🛡️</button>
+          <button class="icon-button" aria-label="Paramètres">⚙️</button>
+        </nav>
+        <div class="sidebar-footer">Nuit &amp; Jour</div>
+      </aside>
+
+      <section class="app-content">
+        <header class="app-header">
+          <div>
+            <h1>Gestionnaire Loup-Garou</h1>
+            <p>Tableau narrateur immersif pour piloter une partie en temps réel.</p>
+          </div>
+          <div class="status-card" id="statusCard">
+            <span class="status-label">Jour</span>
+            <span class="status-value" id="dayCounter">1</span>
+            <span class="status-label">Phase</span>
+            <span class="status-value" id="phaseLabel">Préparation</span>
+          </div>
+        </header>
+
+        <main class="layout">
+          <section class="panel highlight">
+            <h2>Stockage local</h2>
+            <p class="muted">
+              Les informations de partie sont sauvegardées dans ce navigateur.
+            </p>
+            <div class="toolbar">
+              <button id="storageSave">Sauvegarder</button>
+              <button id="storageLoad" class="ghost">Restaurer</button>
+              <button id="storageClear" class="ghost">Effacer</button>
+            </div>
+            <div class="sync-status" id="storageStatus">
+              <span class="status-dot idle"></span>
+              <span id="storageLabel">Aucune sauvegarde</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Joueurs</h2>
+            <form id="playerForm" class="inline-form">
+              <input
+                type="text"
+                id="playerName"
+                name="playerName"
+                placeholder="Nom du joueur"
+                autocomplete="off"
+                required
+              />
+              <button type="submit">Ajouter</button>
+            </form>
+            <div class="toolbar">
+              <button id="assignRoles">Attribuer les rôles de départ</button>
+              <button id="resetGame" class="ghost">Réinitialiser</button>
+            </div>
+            <ul id="playerList" class="player-list"></ul>
+          </section>
+
+          <section class="panel wide">
+            <h2>Cycle du jeu</h2>
+            <div class="cycle">
+              <div>
+                <h3>Phase actuelle</h3>
+                <p id="phaseDescription" class="muted">
+                  Ajoutez les joueurs puis attribuez les rôles de départ.
+                </p>
+                <div class="toolbar">
+                  <button id="startNight">Lancer la nuit</button>
+                  <button id="startDay" class="ghost">Lancer le jour</button>
+                </div>
+              </div>
+              <div>
+                <h3>Quête quotidienne</h3>
+                <p class="muted">
+                  Sélectionnez un villageois et validez sa quête pour lui attribuer un nouveau rôle.
+                </p>
+                <form id="questForm">
+                  <label>
+                    Villageois
+                    <select id="questPlayer" required></select>
+                  </label>
+                  <label>
+                    Nouveau rôle
+                    <select id="questRole" required></select>
+                  </label>
+                  <button type="submit">Valider la quête</button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Bibliothèque des rôles</h2>
+            <p class="muted">
+              Tous les rôles sont implémentés et disponibles pour les quêtes journalières.
+            </p>
+            <div id="roleGrid" class="role-grid"></div>
+          </section>
+
+          <section class="panel wide">
+            <h2>Journal de partie</h2>
+            <p class="muted">Les actions clés de la partie apparaissent en temps réel.</p>
+            <div id="log" class="log"></div>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
